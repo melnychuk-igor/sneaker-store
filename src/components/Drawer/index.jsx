@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 
 import Info from "@/components/Info";
-import { useCart } from '../../hooks/useCart';
+import { useCart } from "../../hooks/useCart";
 
 import styles from "./Drawer.module.scss";
 
@@ -10,7 +10,6 @@ import btnRemoveImg from "@/assets/btn-remove.svg";
 import arrowImg from "@/assets/arrow.svg";
 import emptyCartImg from "@/assets/empty-cart.jpg";
 import completeOrderImg from "@/assets/complete-order.jpg";
-
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -46,24 +45,32 @@ function Drawer({ items = [], onClose, onRemove, opened }) {
   };
 
   return (
-    <div className={`${styles.overlay} ${opened ? styles.overlayVisible : ''}`}>
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
+      className={`${styles.overlay} ${opened ? styles.overlayVisible : ""}`}
+      id="overlay"
+    >
       <div className={styles.drawer}>
-        <h2 className="d-flex justify-between mb-30">
-          Cart 
+        <h2 className="flex justify-between mb-[30px]">
+          Cart
           <img
             onClick={onClose}
-            className="cu-p"
+            className="btn-close cursor-pointer"
             src={btnRemoveImg}
             alt="Close"
           />
         </h2>
 
         {items.length > 0 ? (
-          <div className="d-flex flex-column flex">
-            <div className="items flex">
+          <div className="flex flex-col">
+            <div className={styles.items}>
               {items.map((obj) => (
                 <div
-                  className="cartItem d-flex align-center"
+                  className="cartItem flex items-center"
                   key={obj.customId}
                   data-key={obj.customId}
                 >
@@ -72,13 +79,13 @@ function Drawer({ items = [], onClose, onRemove, opened }) {
                     className="cartItemImg"
                   ></div>
 
-                  <div className="mr-20 flex">
-                    <p className="mb-5">{obj.title}</p>
-                    <b>{obj.price}$</b>
+                  <div className="mr-2 text-left">
+                    <p className="mb-[5px]">{obj.title}</p>
+                    <strong>{obj.price}$</strong>
                   </div>
                   <img
                     onClick={() => onRemove(obj.customId)}
-                    className="removeBtn"
+                    className="btn-close removeBtn"
                     src={btnRemoveImg}
                     alt="Remove"
                   />

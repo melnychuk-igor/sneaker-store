@@ -2,7 +2,7 @@ import { useState, useEffect, createContext } from "react";
 import axios from "axios";
 import { Routes, Route } from "react-router-dom";
 
-import "macro-css";
+// import "macro-css";
 import "./App.css";
 
 import Header from "@/components/Header";
@@ -129,7 +129,16 @@ function App() {
         setCartItems,
       }}
     >
-      <div className="wrapper clear">
+
+{/* .wrapper {
+  background: #ffffff;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.04);
+  border-radius: 20px;
+  max-width: 1080px;
+  margin: 50px auto;
+} */}
+
+      <div className="clear bg-white shadow-[0px_10px_20px_rgba(0,0,0,0.04)] rounded-[20px] max-w-[1080px] mx-auto mt-12">
         <Drawer
           items={cartItems}
           onClose={() => setCartOpened(false)}
